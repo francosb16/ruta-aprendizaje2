@@ -12,6 +12,8 @@
 
         body {
             margin: 0;
+            
+          
             font-family: Arial, Helvetica, sans-serif;
         }
 
@@ -71,14 +73,6 @@
             border-left-color: #17324d;
         }
 
-        .recurso:nth-child(5) {
-            border-left-color: #35b8b0;
-        }
-
-        .recurso:nth-child(6) {
-            border-left-color: #f5c451;
-        }
-
         .nombre {
             min-width: 0;
         }
@@ -111,11 +105,15 @@
             white-space: nowrap;
         }
 
-        .recurso:nth-child(2) .descargar,
-        .recurso:nth-child(3) .descargar,
-        .recurso:nth-child(4) .descargar,
-        .recurso:nth-child(5) .descargar,
-        .recurso:nth-child(6) .descargar {
+        .recurso:nth-child(2) .descargar {
+            background: #35b8b0;
+        }
+
+        .recurso:nth-child(3) .descargar {
+            background: #35b8b0;
+        }
+
+        .recurso:nth-child(4) .descargar {
             background: #35b8b0;
         }
 
@@ -142,11 +140,12 @@
 
 <body>
     <main class="contenedor">
+
         <section class="lista">
             <article class="recurso">
                 <div class="nombre">
-                    <strong>Escuela Total Multinivel — Cuaderno 1</strong>
-                    <span>Programa A Convivir se Aprende (2025)</span>
+                    <strong>Programa A Convivir se Aprende (2025)</strong>
+                    <span>Escuela Total Multinivel — Cuaderno 1</span>
                 </div>
                 <a class="descargar"
                    href="https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/03/Escuela-total-Salud-mental-1_compressed.pdf"
@@ -158,8 +157,8 @@
 
             <article class="recurso">
                 <div class="nombre">
-                    <strong>Escuela Total Multinivel — Cuaderno 2</strong>
-                    <span>Programa A Convivir se Aprende (2025)</span>
+                    <strong>Programa A Convivir se Aprende (2025)</strong>
+                    <span>Escuela Total Multinivel — Cuaderno 2</span>
                 </div>
                 <a class="descargar"
                    href="https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/03/Escuela-Total-salud-mental-2.pdf"
@@ -171,41 +170,23 @@
 
             <article class="recurso">
                 <div class="nombre">
-                    <strong>Ministerio de Educación (2024)</strong>
-                    <span><em>Política Nacional de Convivencia Educativa 2024–2030</em></span>
+                    <strong><em>Política Nacional de Convivencia Educativa 2024-2030</em></strong>
+                    <span>Ministerio de Educación (2024)</span>
                 </div>
-                <a class="descargar"
-                   href="https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2025/12/Politica-Nacional-Convivencia-Educativa.-Documento-Central-1.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ver documento
-                </a>
             </article>
 
             <article class="recurso">
                 <div class="nombre">
-                    <strong>Rojas Andrade, R.</strong>
-                    <span>Webinar <em>Bienestar y salud mental desde el modelo Escuela Total Multinivel</em>. Unidad de Cultura Educativa, Mineduc.</span>
+                    <strong>Webinar <em>Bienestar y salud mental desde el modelo Escuela Total Multinivel</em>. Unidad de Cultura Educativa, Mineduc.</strong>
+                    <span>Rojas Andrade, R.</span>
                 </div>
-                <a class="descargar"
-                   href="https://www.youtube.com/watch?v=Q5vjCGE5pyo&t=6s"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ver video
-                </a>
             </article>
 
             <article class="recurso">
                 <div class="nombre">
-                    <strong>Organización Mundial de la Salud (2022)</strong>
-                    <span><em>Informe mundial sobre salud mental: transformar la salud mental para todos</em></span>
+                    <strong><em>Informe mundial sobre salud mental: transformar la salud mental para todos</em></strong>
+                    <span>Organización Mundial de la Salud (2022)</span>
                 </div>
-                <a class="descargar"
-                   href="https://www.who.int/es/publications/i/item/9789240050860"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ver enlace
-                </a>
             </article>
         </section>
     </main>
