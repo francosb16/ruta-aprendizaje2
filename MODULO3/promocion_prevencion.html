@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promoción y prevención universal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #263746;
+      --teal: #0c7a70;
+      --teal-dark: #105c53;
+      --teal-pale: #edf7f4;
+      --yellow-pale: #fff8df;
+      --line: #d5e2df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 12px 30px;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .column {
+      min-width: 0;
+    }
+
+    .main-card {
+      border: 2px solid var(--teal);
+      border-top-width: 5px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .main-heading {
+      margin: 0;
+      padding: 12px 14px 9px;
+      color: #087d92;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .2px;
+    }
+
+    .intro {
+      margin: 0;
+      padding: 0 14px 10px;
+      border-bottom: 1px solid #edf2f1;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      padding: 8px 12px 12px;
+    }
+
+    .action-card {
+      margin: 8px 0;
+      border: 1.5px solid #dce7e5;
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(38, 55, 70, .08);
+      overflow: hidden;
+    }
+
+    .action-toggle {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 10px 12px 8px;
+      color: var(--teal-dark);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .action-toggle::before {
+      content: "";
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-right: 7px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid var(--teal);
+      transition: transform .18s ease;
+      vertical-align: 1px;
+    }
+
+    .action-toggle:not(.collapsed)::before {
+      transform: rotate(90deg);
+    }
+
+    .action-body {
+      padding: 0 12px 11px 18px;
+    }
+
+    .action-body ul {
+      margin: 0 0 8px;
+      padding-left: 18px;
+    }
+
+    .action-body li {
+      margin: 7px 0;
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .action-body em {
+      display: block;
+      margin: 8px 0 5px;
+      font-weight: 700;
+    }
+
+    .highlight {
+      margin: 8px 0;
+      padding: 9px 11px;
+      border-radius: 6px;
+      background: var(--yellow-pale);
+      font-size: 12.5px;
+      line-height: 1.42;
+    }
+
+    .highlight strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .source {
+      margin: 7px 0 0;
+      font-size: 10.5px;
+      color: #4d5f6c;
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 10px 8px 20px; }
+      .columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="columns">
+      <section class="column" aria-label="Promoción">
+        <article class="main-card">
+          <h2 class="main-heading">Promoción</h2>
+          <p class="intro">
+            Se dirige a toda la comunidad educativa: estudiantes, docentes, asistentes de la educación, equipo directivo, madres, padres y apoderados.
+          </p>
+
+          <div class="actions">
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#promocion1" aria-expanded="false" aria-controls="promocion1">
+                Participación en tres espacios
+              </button>
+              <div class="collapse" id="promocion1">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Fortalecimiento de espacios institucionales de participación:</em> consejos escolares, los centros de padres, madres y apoderados y centro de estudiantes.</li>
+                    <li><em>Creación de espacios de participación al interior de la sala de clases:</em> donde exista la opción de organizarse y apoyarse en grupo, compartir experiencias o generar iniciativas en conjunto.</li>
+                    <li><em>Disposición de espacios fuera de la sala de clases:</em> en los que puedan compartir y expresar sus intereses y afinidades, mediante instancias formales de recreación, deporte y arte, tales como talleres extracurriculares o iniciativas estudiantiles (clubes, danza, música, deportes juveniles, etc.).</li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> consejo de curso mensual donde los estudiantes proponen y organizan una iniciativa propia, como un recreo temático o un club.</div>
+                  <p class="source">Fuente: MINEDUC (2025), Cartilla 1.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#promocion2" aria-expanded="false" aria-controls="promocion2">
+                Competencias socioemocionales en los OAT
+              </button>
+              <div class="collapse" id="promocion2">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Conexión de las competencias socioemocionales con los Objetivos de Aprendizaje Transversales (OAT):</em> mediante transversalización en el currículum de los objetivos de aprendizaje asociados al desarrollo personal, intelectual, moral y social de cada estudiante, es posible abordar el desarrollo de las competencias socioemocionales, su potencial, moral y social de cada estudiante, es posible abordar el desarrollo de las competencias socioemocionales en el currículum regular.</li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> unidad de Orientación sobre cómo reconocer la propia emoción, expresar, gestionar como parte del año escolar.</div>
+                  <p class="source">Fuente: MINEDUC (2025), Cartilla 1.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#promocion3" aria-expanded="false" aria-controls="promocion3">
+                Cuidar la propia salud mental y la de los otros
+              </button>
+              <div class="collapse" id="promocion3">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Cómo cuidar de la propia salud mental y la de los otros.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> jornada de bienestar para estudiantes y funcionarios con prácticas de autocuidado: pausas, respiración, sueño y movilidad física.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#promocion4" aria-expanded="false" aria-controls="promocion4">
+                Cuidado mutuo en la interacción cotidiana
+              </button>
+              <div class="collapse" id="promocion4">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Un simple saludo, una conversación breve o una intervención en un conflicto menor pueden marcar la diferencia en la percepción de un estudiante sobre su entorno escolar.</em></li>
+                    <li><em>Los equipos educativos pueden identificar y estrategias que se encuentran en su contexto y generar oportunidades para que se integren en actividades grupales.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> turnos de supervisión activa en patios y recreos, en los que los adultos están solucionando situaciones de convivencia y juegos y eligen al que están jugando.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#promocion5" aria-expanded="false" aria-controls="promocion5">
+                Artes y actividad física
+              </button>
+              <div class="collapse" id="promocion5">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Arte y actividad física pueden integrarse en la vida escolar mediante talleres, recreos guiados, actividades curriculares y extracurriculares, eventos y proyectos comunitarios.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> recreos guiados dos veces por semana, con baile o muralismo, además o muralismo, abiertas a todos.</div>
+                  <p class="source">Fuente: MINEDUC (2025), Cartilla 1.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#promocion6" aria-expanded="false" aria-controls="promocion6">
+                Implicación de las familias
+              </button>
+              <div class="collapse" id="promocion6">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Talleres, eventos y desarrollo de instancias participativas para fortalecer el apoyo e implicación de madres, padres y apoderados en los procesos de prevención de salud mental y promoción.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> taller de crianza para apoderados sobre cómo conversar con sus hijos e hijas acerca de sus emociones, con un momento para compartir experiencias entre familias.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="column" aria-label="Prevención universal">
+        <article class="main-card">
+          <h2 class="main-heading">Prevención universal</h2>
+          <p class="intro">
+            Se dirige a un grupo completo: todo el establecimiento, un nivel o curso o el conjunto de apoderados.
+          </p>
+
+          <div class="actions">
+            <div class="action-card">
+              <button class="action-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#prevencion1" aria-expanded="true" aria-controls="prevencion1">
+                Clima seguro frente al acoso escolar
+              </button>
+              <div class="collapse show" id="prevencion1">
+                <div class="action-body">
+                  <ul>
+                    <li><em>El diseño y aplicación de estrategias eficaces e inclusivas contra el acoso escolar.</em></li>
+                    <li><em>Diseñar acciones para todos los involucrados en la situación de acoso escolar.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> semana de la buena convivencia con acuerdos de curso contra el acoso y difusión de cómo denunciarlo.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#prevencion2" aria-expanded="true" aria-controls="prevencion2">
+                Programas de prevención en la escuela
+              </button>
+              <div class="collapse show" id="prevencion2">
+                <div class="action-body">
+                  <ul>
+                    <li><em>Ejecución de programas de prevención en salud mental basados en la escuela o liceo, que contemple acciones de prevención universal dirigidas a la potenciación de factores protectores individuales, familiares, escolares y comunitarios, y que se involucre a todos los actores de la comunidad escolar, inclusive de padres, madres y apoderados.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> talleres del programa Habilidades para la Vida en todos los cursos del ciclo, con participación de docentes y apoderados.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#prevencion3" aria-expanded="true" aria-controls="prevencion3">
+                Alfabetización en salud mental
+              </button>
+              <div class="collapse show" id="prevencion3">
+                <div class="action-body">
+                  <ul>
+                    <li><em>¿Cuáles son los síntomas y manifestaciones de tener problemas de salud mental?</em></li>
+                    <li><em>¿Qué opciones hay disponibles para el tratamiento.</em></li>
+                    <li><em>¿Dónde encuentra una ayuda disponible y como solicitarla.</em></li>
+                    <li><em>Cómo apoyar a las personas con problemas de salud mental.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> taller en cada curso sobre cómo reconocer cuándo alguien necesita ayuda y dónde pedirla dentro y fuera del liceo.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <button class="action-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prevencion4" aria-expanded="false" aria-controls="prevencion4">
+                Educación y sensibilización
+              </button>
+              <div class="collapse" id="prevencion4">
+                <div class="action-body">
+                  <em>Para toda la comunidad</em>
+                  <ul>
+                    <li><em>Factores de riesgo y de protección asociados al suicidio.</em></li>
+                    <li><em>Señales de alerta.</em></li>
+                    <li><em>Herramientas para hacer frente a retos de la vida cotidiana.</em></li>
+                    <li><em>Incentivar a la búsqueda de ayuda.</em></li>
+                  </ul>
+                  <em>Estudiantes</em>
+                  <ul>
+                    <li><em>La difusión de material informativo, idealmente audiovisual.</em></li>
+                  </ul>
+                  <em>Madres, padres y apoderados</em>
+                  <ul>
+                    <li><em>Importancia del trabajo conjunto entre familia y escuela o liceo para prevenir riesgos de salud mental y del suicidio.</em></li>
+                    <li><em>Dónde buscar ayuda para estudiantes en riesgo y sus familias.</em></li>
+                  </ul>
+                  <em>Equipo docente, asistentes y directivos</em>
+                  <ul>
+                    <li><em>Familiarizar a los docentes y asistentes con la educación y los indicadores y uso de la hoja de recursos que el establecimiento defina como conductas suicida.</em></li>
+                  </ul>
+                  <div class="highlight"><strong>Ejemplo de actividad:</strong> charla en reunión de apoderados sobre factores protectores y señales de alerta, y señales de ayuda en un afiche donde pedir ayuda.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acciones de cuidado</title>
+  <style>
+    :root {
+      --navy: #263746;
+      --personal: #087c82;
+      --personal-bg: #e8f3f1;
+      --mutuo: #b58a45;
+      --mutuo-bg: #f8f0df;
+      --institutional: #bd6c70;
+      --institutional-bg: #fdeeee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 8px;
+    }
+
+    .care-card {
+      --accent: var(--personal);
+      --pale: var(--personal-bg);
+      min-height: 116px;
+      border: 0;
+      border-top: 5px solid var(--accent);
+      border-radius: 7px;
+      background: var(--pale);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(38, 55, 70, .04);
+      transition: transform .28s ease, box-shadow .28s ease, min-height .35s ease;
+      animation: cardEnter .55s ease both;
+    }
+
+    .care-card:nth-child(2) { animation-delay: .08s; }
+    .care-card:nth-child(3) { animation-delay: .16s; }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .care-card[data-kind="mutuo"] {
+      --accent: var(--mutuo);
+      --pale: var(--mutuo-bg);
+    }
+
+    .care-card[data-kind="institutional"] {
+      --accent: var(--institutional);
+      --pale: var(--institutional-bg);
+    }
+
+    .care-toggle {
+      width: 100%;
+      min-height: 108px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: background-color .22s ease;
+    }
+
+    .care-toggle:hover { background: rgba(255, 255, 255, .28); }
+
+    .care-title {
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .2px;
+    }
+
+    .care-action {
+      font-size: 10.5px;
+      line-height: 1.2;
+      color: #3f5a68;
+    }
+
+    .care-content {
+      display: none;
+      min-height: 220px;
+      margin: 0;
+      padding: 15px 17px 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14.5px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .care-card.is-open .care-toggle {
+      display: none;
+    }
+
+    .care-card.is-open .care-content {
+      display: flex;
+      flex-direction: column;
+      animation: contentEnter .38s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    .care-card.is-open {
+      min-height: 220px;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(38, 55, 70, .14);
+    }
+
+    @keyframes contentEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .care-copy {
+      flex: 1;
+    }
+
+    .care-copy p {
+      margin: 0 0 12px;
+    }
+
+    .care-copy strong {
+      font-weight: 800;
+    }
+
+    .care-close {
+      align-self: flex-start;
+      border: 0;
+      border-radius: 4px;
+      margin-top: 4px;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      transition: background-color .2s ease, transform .2s ease;
+    }
+
+    .care-close:hover,
+    .care-close:focus-visible {
+      background: rgba(255, 255, 255, .22);
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .care-close:active { transform: scale(.96); }
+
+    @media (hover: hover) {
+      .care-card:not(.is-open):hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(38, 55, 70, .12);
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 980px) {
+      .care-grid {
+        gap: 8px;
+        padding-inline: 10px;
+      }
+
+      .care-toggle {
+        min-height: 116px;
+        padding-inline: 9px;
+      }
+
+      .care-title { font-size: 11px; }
+
+      .care-content {
+        min-height: 250px;
+        padding-inline: 12px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .care-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 12px auto;
+        padding-inline: 12px;
+      }
+
+      .care-card,
+      .care-card.is-open {
+        min-height: 112px;
+      }
+
+      .care-toggle {
+        min-height: 104px;
+      }
+
+      .care-title { font-size: 13px; }
+
+      .care-content {
+        min-height: 210px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .care-grid { padding-inline: 8px; }
+
+      .care-content {
+        padding: 14px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .care-card,
+      .care-card.is-open,
+      .care-card.is-open .care-content,
+      .care-toggle,
+      .care-close {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="care-grid" aria-label="Tipos de acciones de cuidado">
+    <article class="care-card" data-kind="personal">
+      <button class="care-toggle" type="button" aria-expanded="false" aria-controls="personal-content">
+        <span class="care-title">Cuidado personal</span>
+        <span class="care-action">Toca para ver</span>
+      </button>
+      <div class="care-content" id="personal-content">
+        <div class="care-copy">
+          <p>Conjunto de prácticas que cada persona realiza de manera consciente para resguardar su propio bienestar físico, emocional y social.</p>
+          <p><strong>Por ejemplo:</strong> descansar, mantener una alimentación equilibrada, hacer actividad física, recrearse y poner límites.</p>
+        </div>
+        <button class="care-close" type="button">Toca para volver</button>
+      </div>
+    </article>
+
+    <article class="care-card" data-kind="mutuo">
+      <button class="care-toggle" type="button" aria-expanded="false" aria-controls="mutuo-content">
+        <span class="care-title">Cuidado mutuo</span>
+        <span class="care-action">Toca para ver</span>
+      </button>
+      <div class="care-content" id="mutuo-content">
+        <div class="care-copy">
+          <p>Apoyo recíproco entre personas que trabajan o conviven juntas; cada una se preocupa por el bienestar de las otras y también se deja cuidar.</p>
+          <p><strong>Por ejemplo:</strong> apoyarse con colegas, familia y amistades, mantener vínculos positivos y participar en la comunidad.</p>
+        </div>
+        <button class="care-close" type="button">Toca para volver</button>
+      </div>
+    </article>
+
+    <article class="care-card" data-kind="institutional">
+      <button class="care-toggle" type="button" aria-expanded="false" aria-controls="institutional-content">
+        <span class="care-title">Cuidado institucional</span>
+        <span class="care-action">Toca para ver</span>
+      </button>
+      <div class="care-content" id="institutional-content">
+        <div class="care-copy">
+          <p>Condiciones, políticas y recursos que el establecimiento asegura para proteger el bienestar de quienes trabajan en él, sin que dependa solo del esfuerzo individual.</p>
+          <p><strong>Por ejemplo:</strong> espacios de diálogo, talleres de regulación y limitar la exposición a situaciones de alta exigencia.</p>
+        </div>
+        <button class="care-close" type="button">Toca para volver</button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    document.querySelectorAll('.care-card').forEach(function (card) {
+      var openButton = card.querySelector('.care-toggle');
+      var closeButton = card.querySelector('.care-close');
+
+      openButton.addEventListener('click', function () {
+        card.classList.add('is-open');
+        openButton.setAttribute('aria-expanded', 'true');
+        closeButton.focus();
+      });
+
+      closeButton.addEventListener('click', function () {
+        card.classList.remove('is-open');
+        openButton.setAttribute('aria-expanded', 'false');
+        openButton.focus();
+      });
+    });
+  </script>
+</body>
+</html>
