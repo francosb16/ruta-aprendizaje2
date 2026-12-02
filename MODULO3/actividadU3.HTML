@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 1: Niveles de cuidado</title>
+  <style>
+    :root {
+      --teal: #0c756c;
+      --ink: #203b3a;
+      --line: #d3ded8;
+      --field: #f1f4f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 4px;
+      background: #fff;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    .activity {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+      border: 1px solid var(--teal);
+      border-radius: 12px;
+      background: #f2f6f5;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .35px;
+      text-transform: uppercase;
+    }
+
+    .question {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .response {
+      margin: 0 0 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #172f2e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--field);
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.45;
+    }
+
+    textarea:focus-visible {
+      border-color: var(--teal);
+      outline: 2px solid rgba(12, 117, 108, .2);
+      outline-offset: 1px;
+    }
+
+    .download {
+      min-height: 36px;
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 20px;
+      background: var(--teal);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .download:hover { background: #095e57; }
+    .download:active { transform: scale(.98); }
+
+    .download:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .status {
+      min-height: 1.2em;
+      margin: 8px 0 0;
+      color: var(--teal);
+      font-size: 11px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .download { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="activity">
+    <h1>Actividad 1. Niveles de cuidado</h1>
+    <p class="question">¿Cómo se manifiesta específicamente mi cuidado en un día laboral?</p>
+
+    <form id="care-activity">
+      <div class="response">
+        <label for="personal">Cuidado personal</label>
+        <textarea id="personal" name="personal" rows="2"></textarea>
+      </div>
+
+      <div class="response">
+        <label for="mutuo">Cuidado mutuo</label>
+        <textarea id="mutuo" name="mutuo" rows="2"></textarea>
+      </div>
+
+      <div class="response">
+        <label for="institucional">Cuidado institucional</label>
+        <textarea id="institucional" name="institucional" rows="2"></textarea>
+      </div>
+
+      <button class="download" type="submit">Descargar respuestas</button>
+      <p class="status" id="download-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('care-activity').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var responses = [
+        ['Cuidado personal', document.getElementById('personal').value],
+        ['Cuidado mutuo', document.getElementById('mutuo').value],
+        ['Cuidado institucional', document.getElementById('institucional').value]
+      ];
+      var content = [
+        'ACTIVIDAD 1. NIVELES DE CUIDADO',
+        '¿Cómo se manifiesta específicamente mi cuidado en un día laboral?',
+        '',
+        ...responses.map(function (response) {
+          return response[0] + ':\n' + (response[1].trim() || '(Sin respuesta)');
+        })
+      ].join('\n\n');
+      var file = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
+      var downloadUrl = URL.createObjectURL(file);
+      var link = document.createElement('a');
+
+      link.href = downloadUrl;
+      link.download = 'respuestas_niveles_de_cuidado.txt';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () {
+        URL.revokeObjectURL(downloadUrl);
+      }, 1000);
+
+      document.getElementById('download-status').textContent = 'Tus respuestas se descargaron.';
+    });
+  </script>
+</body>
+</html>
