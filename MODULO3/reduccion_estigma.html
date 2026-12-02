@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reducción del estigma</title>
+  <style>
+    :root {
+      --teal: #126f67;
+      --teal-dark: #0c615a;
+      --ink: #203b3a;
+      --muted: #657976;
+      --page: #f3f5f2;
+      --line: #d7e0da;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 6px 12px 12px;
+    }
+
+    .flip-card {
+      min-width: 0;
+      perspective: 1000px;
+      animation: card-enter .5s ease both;
+    }
+
+    .flip-card:nth-child(2) { animation-delay: .06s; }
+    .flip-card:nth-child(3) { animation-delay: .12s; }
+    .flip-card:nth-child(4) { animation-delay: .18s; }
+
+    .flip-inner {
+      position: relative;
+      min-height: 128px;
+      transform-style: preserve-3d;
+      transition: transform .62s cubic-bezier(.2, .75, .25, 1);
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-front {
+      padding: 13px 12px 11px;
+      background: #fff;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      padding: 12px;
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .card-open,
+    .card-close {
+      width: 100%;
+      border: 0;
+      border-radius: inherit;
+      color: inherit;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .card-open {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0;
+      background: transparent;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 5px;
+      color: var(--teal);
+    }
+
+    .card-title {
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .card-hint {
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .card-copy {
+      flex: 1;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .card-copy strong { font-weight: 800; }
+
+    .card-close {
+      margin-top: 8px;
+      padding: 5px 0 0;
+      background: transparent;
+      color: rgba(255, 255, 255, .85);
+      font-size: 10px;
+    }
+
+    .card-open:focus-visible,
+    .card-close:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .card-close:focus-visible { outline-color: #fff; }
+
+    .card-close:hover { color: #fff; }
+
+    @media (hover: hover) {
+      .flip-card:not(.is-flipped):hover .flip-inner {
+        transform: translateY(-3px);
+      }
+
+      .flip-card.is-flipped:hover .flip-inner {
+        transform: rotateY(180deg) translateY(-3px);
+      }
+    }
+
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 8px;
+      }
+
+      .flip-inner { min-height: 138px; }
+      .card-front { padding: 12px 10px; }
+      .card-back { padding: 11px 10px; }
+      .card-copy { font-size: 12px; }
+    }
+
+    @media (max-width: 360px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .flip-inner { min-height: 122px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card-grid" aria-label="Acciones para reducir el estigma en salud mental">
+    <article class="flip-card">
+      <div class="flip-inner">
+        <div class="card-face card-front">
+          <button class="card-open" type="button" aria-expanded="false" aria-label="Ver: Escucha activa">
+            <svg class="card-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 30c5 0 7-4 7-9v-3a5 5 0 0 0-10 0v2"/>
+              <path d="M18 18a5 5 0 0 1 5 5c0 5-3 10-9 12"/>
+              <path d="M25 10a12 12 0 0 1 5 10M30 7a17 17 0 0 1 7 13"/>
+            </svg>
+            <span class="card-title">Escucha activa</span>
+            <span class="card-hint">Toca para ver</span>
+          </button>
+        </div>
+        <div class="card-face card-back" aria-hidden="true" inert>
+          <p class="card-copy">La escucha atenta a lo que los otros desean decir.</p>
+          <button class="card-close" type="button">Toca para volver</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="flip-card">
+      <div class="flip-inner">
+        <div class="card-face card-front">
+          <button class="card-open" type="button" aria-expanded="false" aria-label="Ver: Buscar información">
+            <svg class="card-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="17" cy="16" r="10"/>
+              <path d="m24 23 10 10M17 11v10M12 16h10"/>
+            </svg>
+            <span class="card-title">Buscar información</span>
+            <span class="card-hint">Toca para ver</span>
+          </button>
+        </div>
+        <div class="card-face card-back" aria-hidden="true" inert>
+          <p class="card-copy">Guiar las búsquedas de datos hacia <strong>fuentes confiables y pertinentes.</strong></p>
+          <button class="card-close" type="button">Toca para volver</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="flip-card">
+      <div class="flip-inner">
+        <div class="card-face card-front">
+          <button class="card-open" type="button" aria-expanded="false" aria-label="Ver: Mantener contacto">
+            <svg class="card-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9h20a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-8l-6 5v-5H6a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z"/>
+              <path d="M17 16h17a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-2v4l-5-4h-5"/>
+            </svg>
+            <span class="card-title">Mantener contacto</span>
+            <span class="card-hint">Toca para ver</span>
+          </button>
+        </div>
+        <div class="card-face card-back" aria-hidden="true" inert>
+          <p class="card-copy">En persona, por correo o mensajería, para disminuir la sensación de soledad e incomprensión.</p>
+          <button class="card-close" type="button">Toca para volver</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="flip-card">
+      <div class="flip-inner">
+        <div class="card-face card-front">
+          <button class="card-open" type="button" aria-expanded="false" aria-label="Ver: No juzgar ni etiquetar">
+            <svg class="card-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 8h13l11 11-14 14L8 22V9a1 1 0 0 1 1-1Z"/>
+              <circle cx="15" cy="15" r="2.5"/>
+              <path d="M6 34 35 5" stroke="#ad493c" stroke-width="3.5"/>
+            </svg>
+            <span class="card-title">No juzgar ni etiquetar</span>
+            <span class="card-hint">Toca para ver</span>
+          </button>
+        </div>
+        <div class="card-face card-back" aria-hidden="true" inert>
+          <p class="card-copy">No usar palabras como locos, locas, perversos, o etiquetas diagnósticas de manera trivial.</p>
+          <button class="card-close" type="button">Toca para volver</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    document.querySelectorAll('.flip-card').forEach(function (card) {
+      var openButton = card.querySelector('.card-open');
+      var closeButton = card.querySelector('.card-close');
+      var front = card.querySelector('.card-front');
+      var back = card.querySelector('.card-back');
+
+      openButton.addEventListener('click', function () {
+        card.classList.add('is-flipped');
+        openButton.setAttribute('aria-expanded', 'true');
+        front.setAttribute('inert', '');
+        back.removeAttribute('inert');
+        back.setAttribute('aria-hidden', 'false');
+        closeButton.focus();
+      });
+
+      closeButton.addEventListener('click', function () {
+        card.classList.remove('is-flipped');
+        openButton.setAttribute('aria-expanded', 'false');
+        back.setAttribute('inert', '');
+        back.setAttribute('aria-hidden', 'true');
+        front.removeAttribute('inert');
+        openButton.focus();
+      });
+    });
+  </script>
+</body>
+</html>
