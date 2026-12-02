@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c756c">
+  <title>Reflexiones sobre salud mental escolar</title>
+  <style>
+    :root {
+      --teal: #0c756c;
+      --teal-dark: #095e57;
+      --ink: #203b3a;
+      --muted: #58716e;
+      --line: #d3ded8;
+      --field: #f7faf8;
+      --paper: #fff;
+      --background: #edf3f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--background);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .questionnaire {
+      width: min(100%, 820px);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 16px 42px rgb(32 59 58 / 9%);
+    }
+
+    .intro {
+      padding: 28px clamp(20px, 5vw, 40px) 24px;
+      border-bottom: 1px solid var(--line);
+      background: #f5f8f6;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.2;
+    }
+
+    .intro-copy {
+      max-width: 650px;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .reflection {
+      padding: 26px clamp(20px, 5vw, 40px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reflection-heading {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .reflection-number {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e4f1ed;
+      color: var(--teal-dark);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 2px 0 9px;
+      color: var(--teal-dark);
+      font-size: clamp(18px, 2.8vw, 22px);
+      line-height: 1.35;
+    }
+
+    .prompt {
+      margin: 0;
+      color: #3e5653;
+    }
+
+    .tip {
+      margin: 16px 0 16px 52px;
+      padding: 12px 14px;
+      border-left: 3px solid #d5aa45;
+      border-radius: 0 8px 8px 0;
+      background: #fbf8ef;
+      color: #53605a;
+      font-size: 14px;
+    }
+
+    .response-label {
+      display: block;
+      margin: 0 0 7px 52px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    textarea {
+      display: block;
+      width: calc(100% - 52px);
+      min-height: 112px;
+      margin-left: 52px;
+      padding: 12px 14px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--field);
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.5;
+    }
+
+    textarea::placeholder { color: #82938e; }
+
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgb(12 117 108 / 25%);
+      outline-offset: 2px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 18px clamp(20px, 5vw, 40px);
+      background: #fbfcfb;
+    }
+
+    .actions button {
+      min-height: 42px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      font: 700 13px Arial, Helvetica, sans-serif;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .actions button:hover { background: #f0f6f3; }
+    .actions button:active { transform: scale(.98); }
+
+    .actions .primary {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .actions .primary:hover { background: var(--teal-dark); }
+
+    .status {
+      min-height: 1.4em;
+      margin: 0;
+      padding: 0 20px 14px;
+      color: var(--teal-dark);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 12px 8px; }
+      .questionnaire { border-radius: 13px; }
+      .reflection { padding-top: 22px; padding-bottom: 22px; }
+      .reflection-heading { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+      .reflection-number { width: 32px; height: 32px; }
+      .tip, .response-label, textarea { margin-left: 42px; }
+      textarea { width: calc(100% - 42px); }
+      .actions { justify-content: stretch; }
+      .actions button { flex: 1 1 100%; }
+    }
+
+    @media print {
+      @page { margin: 16mm; }
+      body { padding: 0; background: #fff; font-size: 11pt; }
+      .questionnaire { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+      .intro { padding: 0 0 16px; }
+      .reflection { padding: 18px 0; break-inside: avoid; }
+      .tip { background: #fff; }
+      textarea {
+        min-height: 90px;
+        background: #fff;
+        print-color-adjust: exact;
+      }
+      .actions, .status { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="questionnaire">
+    <header class="intro">
+      <p class="eyebrow">Cuestionario de reflexión · 3 preguntas</p>
+      <h1>Salud mental en tu comunidad educativa</h1>
+      <p class="intro-copy">Tómate un momento para observar las prácticas, enfoques y responsabilidades de tu establecimiento. No hay respuestas correctas o incorrectas: escribe desde tu experiencia.</p>
+    </header>
+
+    <form id="reflection-form">
+      <section class="reflection" data-title="¿Qué hace hoy tu establecimiento por la salud mental de su comunidad? ¿Qué debería hacer?" data-hint="Piensa en las iniciativas que existen actualmente y qué elementos consideras que faltan para lograr un abordaje preventivo e integral.">
+        <div class="reflection-heading">
+          <span class="reflection-number" aria-hidden="true">1</span>
+          <div>
+            <p class="eyebrow">Reflexión 1 de 3</p>
+            <h2>¿Qué hace hoy tu establecimiento por la salud mental de su comunidad? ¿Qué debería hacer?</h2>
+            <p class="prompt">Analiza las prácticas actuales de tu escuela o liceo (programas, talleres, protocolos o acciones cotidianas) y contrástalas con las necesidades reales que observas en el día a día.</p>
+          </div>
+        </div>
+        <p class="tip">💡 <em>Piensa en las iniciativas que existen actualmente y qué elementos consideras que faltan para lograr un abordaje preventivo e integral.</em></p>
+        <label class="response-label" for="response-1">Tu reflexión</label>
+        <textarea id="response-1" name="response-1" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+      </section>
+
+      <section class="reflection" data-title="Cuando en tu escuela se habla de salud mental, ¿se habla de enfermedad o de bienestar?" data-hint="Considera si el enfoque predominante en tu establecimiento tiende a patologizar o si se orienta hacia una perspectiva formativa y preventiva.">
+        <div class="reflection-heading">
+          <span class="reflection-number" aria-hidden="true">2</span>
+          <div>
+            <p class="eyebrow">Reflexión 2 de 3</p>
+            <h2>Cuando en tu escuela se habla de salud mental, ¿se habla de enfermedad o de bienestar?</h2>
+            <p class="prompt">Identifica cómo se abordan habitualmente las situaciones emocionales en tu comunidad: ¿se reactiva solo ante la crisis, el diagnóstico clínico o el malestar, o se promueve activamente el desarrollo socioemocional y el equilibrio institucional?</p>
+          </div>
+        </div>
+        <p class="tip">💡 <em>Considera si el enfoque predominante en tu establecimiento tiende a patologizar o si se orienta hacia una perspectiva formativa y preventiva.</em></p>
+        <label class="response-label" for="response-2">Tu reflexión</label>
+        <textarea id="response-2" name="response-2" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+      </section>
+
+      <section class="reflection" data-title="¿Quiénes se hacen cargo de la salud mental en tu establecimiento? ¿Solo el equipo psicosocial, o toda la comunidad?" data-hint="Reflexiona sobre qué rol asume cada actor escolar y qué condiciones institucionales se requieren para promover una cultura de corresponsabilidad en el bienestar.">
+        <div class="reflection-heading">
+          <span class="reflection-number" aria-hidden="true">3</span>
+          <div>
+            <p class="eyebrow">Reflexión 3 de 3</p>
+            <h2>¿Quiénes se hacen cargo de la salud mental en tu establecimiento? ¿Solo el equipo psicosocial, o toda la comunidad?</h2>
+            <p class="prompt">Evalúa la distribución de responsabilidades en tu establecimiento: ¿se sobrecarga la atención en las duplas o equipos de apoyo psicosocial, o existen prácticas de corresponsabilidad y cuidado mutuo donde participan directivos, docentes, asistentes de la educación y familias?</p>
+          </div>
+        </div>
+        <p class="tip">💡 <em>Reflexiona sobre qué rol asume cada actor escolar y qué condiciones institucionales se requieren para promover una cultura de corresponsabilidad en el bienestar.</em></p>
+        <label class="response-label" for="response-3">Tu reflexión</label>
+        <textarea id="response-3" name="response-3" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+      </section>
+
+      <div class="actions" aria-label="Opciones de descarga">
+        <button type="button" id="download-blank">Descargar cuestionario en blanco</button>
+        <button type="button" id="print-questionnaire">Imprimir / Guardar como PDF</button>
+        <button type="button" class="primary" id="download-answers">Descargar mis respuestas</button>
+      </div>
+      <p class="status" id="download-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("reflection-form");
+    const status = document.getElementById("download-status");
+
+    function downloadText(includeAnswers) {
+      const reflections = Array.from(form.querySelectorAll(".reflection"));
+      const lines = [
+        "CUESTIONARIO DE REFLEXIÓN: SALUD MENTAL EN TU COMUNIDAD EDUCATIVA",
+        "",
+        "Tómate un momento para observar las prácticas, enfoques y responsabilidades de tu establecimiento.",
+        "No hay respuestas correctas o incorrectas: escribe desde tu experiencia."
+      ];
+
+      reflections.forEach((reflection) => {
+        const number = reflection.querySelector(".reflection-number").textContent.trim();
+        const title = reflection.dataset.title;
+        const prompt = reflection.querySelector(".prompt").textContent.trim();
+        const hint = reflection.dataset.hint;
+        const answer = includeAnswers
+          ? reflection.querySelector("textarea").value.trim()
+          : "";
+
+        lines.push(
+          "",
+          "REFLEXIÓN " + number + " DE 3",
+          title,
+          "",
+          prompt,
+          "",
+          "💡 " + hint,
+          "",
+          "Tu reflexión:",
+          answer || (includeAnswers ? "(Sin respuesta)" : "__________________________________________________"),
+          "",
+          "__________________________________________________"
+        );
+      });
+
+      const file = new Blob(["\uFEFF" + lines.join("\r\n")], {
+        type: "text/plain;charset=utf-8"
+      });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = includeAnswers
+        ? "reflexiones_salud_mental_respuestas.txt"
+        : "cuestionario_reflexiones_salud_mental_en_blanco.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = includeAnswers
+        ? "Se descargó el archivo con tus respuestas."
+        : "Se descargó el cuestionario en blanco.";
+    }
+
+    document.getElementById("download-blank").addEventListener("click", () => {
+      downloadText(false);
+    });
+
+    document.getElementById("download-answers").addEventListener("click", () => {
+      downloadText(true);
+    });
+
+    document.getElementById("print-questionnaire").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
