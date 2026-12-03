@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>Recursos complementarios</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17324d;
+      background: #f3f5f2;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(16px, 4vw, 36px);
+      background: #f3f5f2;
+    }
+
+    main {
+      width: min(100%, 980px);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      color: #17324d;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.2;
+    }
+
+    .resources {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resource-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+      padding: 16px 20px;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #20b2aa;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 4%);
+    }
+
+    .resource-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .resource-title {
+      display: block;
+      color: #17324d;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      flex: 0 0 auto;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 6px;
+      background: #2fb5a3;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    a.resource-link:hover {
+      background: #168f82;
+    }
+
+    .resource-link:focus-visible {
+      outline: 3px solid #17324d;
+      outline-offset: 3px;
+    }
+
+    .resource-link.is-unavailable {
+      background: #8a9b9b;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 18px 12px; }
+      h1 { margin-bottom: 14px; }
+
+      .resource-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 15px;
+      }
+
+      .resource-title { font-size: 15px; }
+      .resource-link { width: 100%; }
+    }
+
+    @media (max-width: 340px) {
+      body { padding: 14px 8px; }
+      .resource-card { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Recursos complementarios</h1>
+    <section class="resources" aria-label="Materiales para consultar">
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Ministerio de Salud (2019). Recomendaciones para la Prevención de la Conducta Suicida en Establecimientos Educacionales. Programa Nacional de Prevención del Suicidio.</span>
+        </div>
+        <a class="resource-link" href="https://www.minsal.cl/wp-content/uploads/2019/06/2019.05.15_PREVENCION-SUICIDIO-EN-ESTABLECIMIENTOS-EDUCACIONALES-web.pdf" target="_blank" rel="noopener noreferrer">Visualizar</a>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Ministerio de Educación (2025). Comprender y cuidar la salud mental en las comunidades educativas. Cartilla 1: Estrategia de Salud Mental con Comunidades Educativas: enfoques y conceptos fundamentales (2.ª ed.).</span>
+        </div>
+        <span class="resource-link is-unavailable" aria-disabled="true" title="Enlace aún no disponible">Visualizar</span>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Ministerio de Educación (2025). Comprender y cuidar la salud mental en las comunidades educativas. Cartilla 3: Guía para la detección, derivación y seguimiento de estudiantes por salud mental (2.ª ed.).</span>
+        </div>
+        <span class="resource-link is-unavailable" aria-disabled="true" title="Enlace aún no disponible">Visualizar</span>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Organización Panamericana de la Salud (2022). Curso contra el Estigma V. 2.0.</span>
+        </div>
+        <span class="resource-link is-unavailable" aria-disabled="true" title="Enlace aún no disponible">Visualizar</span>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Estigma PDF</span>
+        </div>
+        <a class="resource-link" href="../recursos/estigma.pdf" target="_blank" rel="noopener noreferrer">Visualizar</a>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Núcleo Milenio Imhay (2019). Redes de Apoyo [cartilla]. www.imhay.org</span>
+        </div>
+        <a class="resource-link" href="https://www.imhay.org" target="_blank" rel="noopener noreferrer">Visualizar</a>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-copy">
+          <span class="resource-title">Imhay. Podcast psicoeducativos. https://www.imhay.org/podcast-psicoeducativos/</span>
+        </div>
+        <a class="resource-link" href="https://www.imhay.org/podcast-psicoeducativos/" target="_blank" rel="noopener noreferrer">Visualizar</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
