@@ -21,21 +21,20 @@
     }
 
     body {
-      min-width: 320px;
       min-height: 100vh;
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 10px;
+      padding: 16px clamp(10px, 2vw, 28px);
       background: #f3f5f2;
     }
 
     .cycle {
-      width: min(100%, 1120px);
+      width: min(100%, 1280px);
       display: grid;
-      grid-template-columns: minmax(270px, 310px) minmax(0, 1fr);
+      grid-template-columns: minmax(400px, 480px) minmax(0, 1fr);
       align-items: center;
-      gap: 20px;
+      gap: clamp(20px, 3vw, 36px);
     }
 
     .wheel {
@@ -67,7 +66,7 @@
 
     .segment text {
       fill: #102b31;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       text-anchor: middle;
       pointer-events: none;
@@ -130,7 +129,7 @@
       line-height: 1.45;
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 860px) {
       body {
         padding: 24px 16px;
       }
@@ -142,7 +141,7 @@
       }
 
       .wheel {
-        width: min(100%, 320px);
+        width: min(100%, 440px);
       }
 
       .details {
@@ -184,6 +183,8 @@
     const phases = [
       {
         label: "Diagnosticar y planificar",
+        labelLines: ["Diagnosticar", "y", "planificar"],
+        labelRadius: 97,
         title: "Se diagnostica y se planifica",
         description: "¿Qué pasa, a quiénes y por qué? ¿Qué estrategias seleccionamos?",
         color: "#126f68",
@@ -191,6 +192,8 @@
       },
       {
         label: "Ejecutar y registrar",
+        labelLines: ["Ejecutar", "y", "registrar"],
+        labelRadius: 103,
         title: "Se ejecuta y se registra",
         description: "¿Qué hicimos, con quiénes y cómo?",
         color: "#986100",
@@ -198,6 +201,8 @@
       },
       {
         label: "Monitorear y ajustar",
+        labelLines: ["Monitorear", "y", "ajustar"],
+        labelRadius: 108,
         title: "Se monitorea y se ajusta",
         description: "¿Funciona? ¿Qué ajustamos ahora?",
         color: "#ad452e",
@@ -205,6 +210,8 @@
       },
       {
         label: "Evaluar y volver a empezar",
+        labelLines: ["Evaluar", "y volver", "a empezar"],
+        labelRadius: 100,
         title: "Se evalúa y se vuelve a empezar",
         description: "¿Qué logramos? ¿Qué decidimos para el próximo ciclo?",
         color: "#2d5fa3",
@@ -219,7 +226,7 @@
     const center = 160;
     const outerRadius = 150;
     const innerRadius = 62;
-    const labelRadius = 111;
+    const labelLineHeight = 14;
 
     function pointAt(radius, degrees) {
       const radians = degrees * Math.PI / 180;
@@ -268,7 +275,7 @@
       const startAngle = -90 + index * 90 + 1;
       const endAngle = -90 + (index + 1) * 90 - 1;
       const midpoint = (startAngle + endAngle) / 2;
-      const labelPoint = pointAt(labelRadius, midpoint);
+      const labelPoint = pointAt(phase.labelRadius, midpoint);
       const segment = addSvgElement("g", {
         class: "segment",
         role: "button",
@@ -283,22 +290,15 @@
         fill: phase.baseColor
       }, segment);
 
+      const firstLineY = labelPoint.y - ((phase.labelLines.length - 1) * labelLineHeight) / 2 - 4;
       const text = addSvgElement("text", {
         x: labelPoint.x,
-        y: labelPoint.y - 7
+        y: firstLineY
       }, segment);
-      phase.label.split(" ").reduce((lines, word) => {
-        const current = lines[lines.length - 1];
-        if (current && `${current} ${word}`.length > 15) {
-          lines.push(word);
-        } else {
-          lines[lines.length - 1] = current ? `${current} ${word}` : word;
-        }
-        return lines;
-      }, [""]).forEach((line, lineIndex) => {
+      phase.labelLines.forEach((line, lineIndex) => {
         addSvgElement("tspan", {
           x: labelPoint.x,
-          dy: lineIndex === 0 ? 0 : 16
+          dy: lineIndex === 0 ? 0 : labelLineHeight
         }, text).textContent = line;
       });
 
