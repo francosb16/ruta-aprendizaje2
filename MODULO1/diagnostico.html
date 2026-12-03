@@ -198,15 +198,31 @@
     }
 
     @media print {
-      @page { margin: 16mm; }
-      body { padding: 0; background: #fff; font-size: 11pt; }
-      .questionnaire { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-      .intro { padding: 0 0 16px; }
-      .reflection { padding: 18px 0; break-inside: avoid; }
-      .tip { background: #fff; }
+      @page { size: A4 portrait; margin: 10mm; }
+      body { padding: 0; background: #fff; font-size: 9pt; line-height: 1.3; }
+      .questionnaire {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: none;
+      }
+      .intro { padding: 12px 16px 10px; }
+      h1 { font-size: 21pt; }
+      .intro-copy { margin-top: 6px; }
+      .reflection { padding: 12px 16px; break-inside: avoid; }
+      .reflection-heading { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+      .reflection-number { width: 30px; height: 30px; font-size: 12pt; }
+      .eyebrow { margin-bottom: 4px; font-size: 8pt; }
+      h2 { margin: 0 0 5px; font-size: 12pt; line-height: 1.25; }
+      .tip { margin: 8px 0 8px 40px; padding: 6px 8px; font-size: 8pt; }
+      .response-label { margin: 0 0 4px 40px; font-size: 8pt; }
       textarea {
-        min-height: 90px;
+        width: calc(100% - 40px);
+        min-height: 58px;
+        margin-left: 40px;
+        padding: 6px 8px;
         background: #fff;
+        font-size: 8pt;
         print-color-adjust: exact;
       }
       .actions, .status { display: none; }
@@ -277,73 +293,6 @@
     </form>
   </main>
 
-  <script>
-    const form = document.getElementById("reflection-form");
-    const status = document.getElementById("download-status");
-
-    function downloadText(includeAnswers) {
-      const reflections = Array.from(form.querySelectorAll(".reflection"));
-      const lines = [
-        "CUESTIONARIO DE REFLEXIÓN: SALUD MENTAL EN TU COMUNIDAD EDUCATIVA",
-        "",
-        "Tómate un momento para observar las prácticas, enfoques y responsabilidades de tu establecimiento.",
-        "No hay respuestas correctas o incorrectas: escribe desde tu experiencia."
-      ];
-
-      reflections.forEach((reflection) => {
-        const number = reflection.querySelector(".reflection-number").textContent.trim();
-        const title = reflection.dataset.title;
-        const prompt = reflection.querySelector(".prompt").textContent.trim();
-        const hint = reflection.dataset.hint;
-        const answer = includeAnswers
-          ? reflection.querySelector("textarea").value.trim()
-          : "";
-
-        lines.push(
-          "",
-          "REFLEXIÓN " + number + " DE 3",
-          title,
-          "",
-          prompt,
-          "",
-          "💡 " + hint,
-          "",
-          "Tu reflexión:",
-          answer || (includeAnswers ? "(Sin respuesta)" : "__________________________________________________"),
-          "",
-          "__________________________________________________"
-        );
-      });
-
-      const file = new Blob(["\uFEFF" + lines.join("\r\n")], {
-        type: "text/plain;charset=utf-8"
-      });
-      const url = URL.createObjectURL(file);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = includeAnswers
-        ? "reflexiones_salud_mental_respuestas.txt"
-        : "cuestionario_reflexiones_salud_mental_en_blanco.txt";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      status.textContent = includeAnswers
-        ? "Se descargó el archivo con tus respuestas."
-        : "Se descargó el cuestionario en blanco.";
-    }
-
-    document.getElementById("download-blank").addEventListener("click", () => {
-      downloadText(false);
-    });
-
-    document.getElementById("download-answers").addEventListener("click", () => {
-      downloadText(true);
-    });
-
-    document.getElementById("print-questionnaire").addEventListener("click", () => {
-      window.print();
-    });
-  </script>
+  <script src="diagnostico.js"></script>
 </body>
 </html>
