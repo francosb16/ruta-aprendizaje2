@@ -21,12 +21,11 @@
     }
 
     body {
-      min-width: 320px;
       min-height: 100vh;
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 4px 16px;
+      padding: 20px clamp(12px, 2vw, 28px);
       background: #f3f5f2;
     }
 
@@ -37,13 +36,13 @@
     .steps {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
+      gap: clamp(8px, 1vw, 12px);
     }
 
     .step {
       min-width: 0;
-      min-height: 75px;
-      padding: 10px 12px;
+      min-height: 76px;
+      padding: 10px clamp(9px, 1vw, 14px);
       display: grid;
       grid-template-columns: 19px minmax(0, 1fr);
       align-items: center;
@@ -84,7 +83,7 @@
     }
 
     .step-label {
-      font-size: 17px;
+      font-size: clamp(14px, 1.25vw, 17px);
       line-height: 1.4;
       overflow-wrap: anywhere;
     }
@@ -106,7 +105,7 @@
       text-align: justify;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 860px) {
       body {
         align-items: start;
         padding: 16px 12px;
@@ -124,10 +123,6 @@
         gap: 6px;
       }
 
-      .step-label {
-        font-size: 15px;
-      }
-
       .content {
         margin-top: 12px;
         padding: 16px;
@@ -137,6 +132,27 @@
         font-size: 14px;
         line-height: 1.6;
       }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 14px 10px; }
+      .steps { grid-template-columns: minmax(0, 1fr); }
+      .step {
+        min-height: 58px;
+        padding: 10px 12px;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 9px;
+      }
+      .step-number { font-size: 19px; }
+      .step-label { font-size: 15px; }
+      .content { padding: 14px; }
+      .content p { text-align: left; }
+    }
+
+    @media (max-width: 340px) {
+      body { padding-right: 8px; padding-left: 8px; }
+      .step { padding-right: 9px; padding-left: 9px; }
+      .content { padding: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
