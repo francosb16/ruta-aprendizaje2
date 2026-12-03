@@ -264,35 +264,6 @@
       line-height: 1;
     }
 
-    .assessment {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-      margin-top: 28px;
-      padding: 28px;
-      border-radius: 18px;
-      background: #e7f0ed;
-      scroll-margin-top: 20px;
-    }
-
-    .assessment h2 { margin-bottom: 8px; }
-
-    .assessment p {
-      max-width: 700px;
-      margin: 0;
-      color: #47616b;
-    }
-
-    .assessment-tag {
-      padding: 9px 13px;
-      border: 1px solid #c5dbd4;
-      border-radius: 999px;
-      color: var(--teal-dark);
-      font-weight: 700;
-      text-align: center;
-    }
-
     footer {
       padding: 0 24px 28px;
       color: var(--muted);
@@ -313,14 +284,11 @@
       .units { grid-template-columns: 1fr; }
       .section-heading { display: block; }
       .section-heading p { margin-top: 8px; }
-      .assessment { grid-template-columns: 1fr; gap: 14px; }
-      .assessment-tag { justify-self: start; }
       .unit-card { padding: 21px; }
     }
 
     @media (max-width: 420px) {
       main { padding: 32px 16px 48px; }
-      .assessment { padding: 21px; }
       .unit-dialog { width: calc(100vw - 20px); padding: 20px 16px; }
     }
 
@@ -337,14 +305,7 @@
   <main>
     <p class="course-hours">30 horas de dedicación</p>
 
-    <section class="start-section" aria-labelledby="inicio-title">
-      <h1 id="inicio-title">Inicio</h1>
-      <h2>Objetivo general</h2>
-      <ul>
-        <li>Unidades: tarjetas con objetivo y contenidos</li>
-        <li>Hoja de ruta para la construcción de la Estrategia de Salud Mental de tu comunidad educativa</li>
-      </ul>
-    </section>
+
 
     <section aria-labelledby="units-title">
       <div class="section-heading">
@@ -356,28 +317,28 @@
         <button class="unit-card" type="button" data-open-dialog="unidad-1" aria-haspopup="dialog">
           <span class="unit-top">
             <span class="unit-number" aria-hidden="true">01</span>
-            <span class="card-title">Marco para la comprensión y abordaje de la salud mental en contextos educativos</span>
+            <span class="card-title">Unidad 1. Marco para la comprensión y abordaje de la salud mental en contextos educativos</span>
           </span>
           <span class="unit-prompt">Presiona para ver objetivo y contenidos</span>
         </button>
         <button class="unit-card" type="button" data-open-dialog="unidad-2" aria-haspopup="dialog">
           <span class="unit-top">
             <span class="unit-number" aria-hidden="true">02</span>
-            <span class="card-title">Del diagnóstico al Plan de Gestión de la Convivencia Educativa </span>
+            <span class="card-title">Unidad 2. Del diagnóstico al Plan de Gestión de la Convivencia Educativa</span>
           </span>
           <span class="unit-prompt">Presiona para ver objetivo y contenidos</span>
         </button>
         <button class="unit-card" type="button" data-open-dialog="unidad-3" aria-haspopup="dialog">
           <span class="unit-top">
             <span class="unit-number" aria-hidden="true">03</span>
-            <span class="card-title">Promoción, prevención y apoyo focalizado</span>
+            <span class="card-title">Unidad 3. Promoción, prevención y apoyo focalizado</span>
           </span>
           <span class="unit-prompt">Presiona para ver objetivo y contenidos</span>
         </button>
         <button class="unit-card" type="button" data-open-dialog="unidad-4" aria-haspopup="dialog">
           <span class="unit-top">
             <span class="unit-number" aria-hidden="true">04</span>
-            <span class="card-title">Detectar, derivar y acompañar</span>
+            <span class="card-title">Unidad 4. Detectar, derivar y acompañar</span>
           </span>
           <span class="unit-prompt">Presiona para ver objetivo y contenidos</span>
         </button>
@@ -389,82 +350,31 @@
         <h2 id="titulo-unidad-1">Unidad 1. Marco para la comprensión y abordaje de la salud mental en contextos educativos</h2>
         <button class="dialog-close" type="button" aria-label="Cerrar ventana">&times;</button>
       </div>
+      <p class="label">Objetivo</p>
+      <p class="objective">Comprender los enfoques, conceptos y marcos normativos y de política pública que orientan el abordaje de la salud mental en contextos educativos, para situar el trabajo del equipo en el Modelo Escuela Total Multinivel.</p>
       <p class="label">Contenidos</p>
       <ul class="topics">
-        <li>Presentación de la Unidad 1</li>
-        <li>Para comenzar: actividad de observación y reflexión guiada de la comunidad educativa</li>
-        <li>1.1 Antecedentes de la salud mental de niños, niñas y adolescentes en Chile
-          <ul>
-            <li>¿Por qué la escuela es un espacio clave para la salud mental?</li>
-            <li>Salud mental y trayectoria educativa</li>
-          </ul>
-        </li>
-        <li>1.2 Enfoques y conceptos fundamentales en salud mental
-          <ul>
-            <li>Salud mental</li>
-            <li>Bienestar y malestar conviven</li>
-            <li>Problemas de salud mental y trastorno de salud mental</li>
-            <li>Promoción y prevención</li>
-            <li>Factores de riesgo y factores protectores de la salud mental</li>
-          </ul>
-        </li>
-        <li>1.3 Marco normativo asociado al bienestar y la salud mental
-          <ul>
-            <li>Ámbito educativo</li>
-            <li>Ámbito sociosanitario e intersectorial</li>
-          </ul>
-        </li>
-        <li>1.4 Política Nacional de Convivencia Educativa 2024-2030 y ética del cuidado
-          <ul>
-            <li>La PNCE 2024-2030 y el enfoque de cuidado colectivo</li>
-          </ul>
-        </li>
-        <li>1.5 Estrategia de Salud Mental con Comunidades Educativas
-          <ul>
-            <li>A. Principios de la Estrategia</li>
-            <li>B. Modelo Escuela Total Multinivel</li>
-          </ul>
-        </li>
-        <li>Recursos complementarios</li>
-        <li>Evaluación Unidad 1</li>
+        <li>1.1 Antecedentes de la salud mental de niños, niñas y adolescentes en Chile</li>
+        <li>1.2 Enfoques y conceptos fundamentales en salud mental</li>
+        <li>1.3 Marco normativo asociado al bienestar y la salud mental</li>
+        <li>1.4 Política Nacional de Convivencia Educativa 2024-2030 y ética del cuidado</li>
+        <li>1.5 Estrategia de Salud Mental con Comunidades Educativas</li>
       </ul>
     </dialog>
 
     <dialog class="unit-dialog" id="unidad-2" aria-labelledby="titulo-unidad-2">
       <div class="dialog-heading">
-        <h2 id="titulo-unidad-2">Unidad 2. Del diagnóstico al Plan de Gestión de la Convivencia Educativa </h2>
+        <h2 id="titulo-unidad-2">Unidad 2. Del diagnóstico al Plan de Gestión de la Convivencia Educativa</h2>
         <button class="dialog-close" type="button" aria-label="Cerrar ventana">&times;</button>
       </div>
+      <p class="label">Objetivo</p>
+      <p class="objective">Analizar el ciclo de gestión de la convivencia, desde el diagnóstico hasta la planificación de acciones basadas en evidencia, para orientar la elaboración del Plan de Gestión de la Convivencia Educativa del establecimiento.</p>
       <p class="label">Contenidos</p>
       <ul class="topics">
-        <li>Presentación de la Unidad 2</li>
-        <li>2.1 La convivencia se gestiona: un ciclo que se repite
-          <ul><li>Cuatro fases y un equipo que las conduce</li></ul>
-        </li>
-        <li>2.2 Diagnosticar
-          <ul>
-            <li>¿Quiénes participan en el diagnóstico?</li>
-            <li>¿Qué implica diagnosticar?</li>
-          </ul>
-        </li>
-        <li>2.3 Planificar: tipos de acciones y criterios de evidencia
-          <ul>
-            <li>Del diagnóstico al plan</li>
-            <li>Quién conduce la acción: del aula al apoyo especializado</li>
-            <li>Pertinencia y principio MINIMAX</li>
-            <li>Ejemplos</li>
-          </ul>
-        </li>
-        <li>2.4 El Plan de Gestión de la Convivencia Educativa
-          <ul>
-            <li>Responsabilidad normativa y colaboración para implementar</li>
-            <li>Contenidos mínimos del Plan</li>
-            <li>Articulación con los demás instrumentos</li>
-            <li>Para tu estrategia: diagnóstico, prioridades y objetivos</li>
-          </ul>
-        </li>
-        <li>Recursos complementarios</li>
-        <li>Ticket de salida Unidad 2</li>
+        <li>2.1 La convivencia se gestiona: un ciclo que se repite</li>
+        <li>2.2 Diagnosticar</li>
+        <li>2.3 Planificar: tipos de acciones y criterios de evidencia</li>
+        <li>2.4 El Plan de Gestión de la Convivencia Educativa</li>
       </ul>
     </dialog>
 
@@ -473,36 +383,13 @@
         <h2 id="titulo-unidad-3">Unidad 3. Promoción, prevención y apoyo focalizado</h2>
         <button class="dialog-close" type="button" aria-label="Cerrar ventana">&times;</button>
       </div>
+      <p class="label">Objetivo</p>
+      <p class="objective">Diseñar acciones de promoción, prevención y apoyo focalizado, de reducción del estigma y de cuidado de los equipos educativos, para incorporarlas a la estrategia multinivel del establecimiento.</p>
       <p class="label">Contenidos</p>
       <ul class="topics">
-        <li>3.1 Promoción y prevención en el modelo multinivel
-          <ul>
-            <li>Nivel 1. Universal</li>
-            <li>Nivel 2. Focalizado</li>
-            <li>Para tu estrategia: acciones de los niveles 1 y 2</li>
-          </ul>
-        </li>
-        <li>3.2 Reducción del estigma en salud mental y educación
-          <ul>
-            <li>¿Qué es el estigma?</li>
-            <li>¿Cómo se reproduce un estigma?</li>
-            <li>¿Qué provoca en la escuela?</li>
-            <li>¿Cómo reducirlo?</li>
-            <li>Para tu estrategia: acción de reducción del estigma</li>
-          </ul>
-        </li>
-        <li>3.3 Cuidado personal, mutuo e institucional
-          <ul>
-            <li>Nuestras acciones de cuidado</li>
-            <li>Cuidar a quienes cuidan: desafíos y señales de alerta</li>
-            <li>Herramientas de cuidado personal</li>
-            <li>Cuidado mutuo: sostenerse entre pares</li>
-            <li>Cuidado institucional y redes de apoyo</li>
-            <li>Para tu estrategia: cuidado de los equipos educativos</li>
-          </ul>
-        </li>
-        <li>Recursos complementarios</li>
-        <li>Ticket de salida Unidad 3</li>
+        <li>3.1 Promoción y prevención en el modelo multinivel</li>
+        <li>3.2 Reducción del estigma en salud mental y educación</li>
+        <li>3.3 Cuidado personal, mutuo e institucional</li>
       </ul>
     </dialog>
 
@@ -511,28 +398,18 @@
         <h2 id="titulo-unidad-4">Unidad 4. Detectar, derivar y acompañar</h2>
         <button class="dialog-close" type="button" aria-label="Cerrar ventana">&times;</button>
       </div>
+      <p class="label">Objetivo</p>
+      <p class="objective">Establecer procedimientos de detección temprana, derivación asistida, acogida y respuesta en crisis, para integrarlos a la estrategia del establecimiento y transferirlos a docentes y asistentes de la educación.</p>
       <p class="label">Contenidos</p>
       <ul class="topics">
-        <li>Presentación de la Unidad 4 · Caso Tomás, Liceo Los Aromos</li>
-        <li>4.1 Señales de alerta en salud mental · Para tu estrategia</li>
-        <li>4.2 Detección temprana: quién observa y cómo se registra · Para tu estrategia</li>
-        <li>4.3 Derivación asistida y trabajo con la red de salud · Para tu estrategia </li>
-        <li>4.4 Acogida, primera respuesta e intervención en crisis · Para tu estrategia</li>
-        <li>4.5 ¿Cómo transferir enfoques, herramientas y protocolos a docentes y asistentes de la educación? · Para tu estrategia</li>
-        <li>4.6 Revisión de la estrategia completa </li>
-        <li>Recursos complementarios</li>
-        <li>Ticket de salida</li>
+        <li>4.1 Señales de alerta en salud mental</li>
+        <li>4.2 Detección temprana: quién observa y cómo se registra</li>
+        <li>4.3 Derivación asistida y trabajo con la red de salud</li>
+        <li>4.4 Acogida, primera respuesta e intervención en crisis</li>
+        <li>4.5 ¿Cómo transferir enfoques, herramientas y protocolos a docentes y asistentes de la educación?</li>
       </ul>
     </dialog>
 
-    <section class="assessment" id="evaluacion" aria-labelledby="assessment-title">
-      <div>
-        <p class="label">Integración</p>
-        <h2 id="assessment-title">Evaluación final de integración</h2>
-        <p><strong>Cierre</strong></p>
-      </div>
-      <span class="assessment-tag">Cierre del curso</span>
-    </section>
   </main>
 
   <script>
