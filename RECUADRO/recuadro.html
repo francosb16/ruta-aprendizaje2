@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos de bienestar y salud mental</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #202b38;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .recuadro {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #cbd4df;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .fila {
+      display: grid;
+      grid-template-columns: minmax(190px, 31%) minmax(0, 1fr);
+    }
+
+    .fila + .fila {
+      border-top: 1px solid #dce3eb;
+    }
+
+    .visual {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      border-right: 1px solid #dce3eb;
+      background: #fbfcfe;
+    }
+
+    .imagen-generica {
+      display: grid;
+      width: min(100%, 340px);
+      aspect-ratio: 16 / 9;
+      place-content: center;
+      justify-items: center;
+      gap: 9px;
+      border: 1px solid #d5dfeb;
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 72% 34%, #b8c8d8 0 5px, transparent 6px),
+        linear-gradient(145deg, transparent 54%, #d2dce6 55% 69%, transparent 70%),
+        linear-gradient(35deg, transparent 54%, #e0e7ee 55% 69%, transparent 70%),
+        #f0f4f8;
+      color: #64778b;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .imagen-generica::before {
+      width: 38px;
+      height: 30px;
+      border: 2px solid #8298ae;
+      border-radius: 4px;
+      content: "";
+    }
+
+    .video-link {
+      color: #27728a;
+      font-size: 0.88rem;
+      text-align: center;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .contenido {
+      min-width: 0;
+      padding: 18px 22px;
+      align-self: center;
+    }
+
+    .contenido h2,
+    .contenido h3 {
+      margin: 0 0 8px;
+      color: #1d2c3b;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .contenido p {
+      margin: 0 0 9px;
+    }
+
+    .contenido p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fuente {
+      color: #53677b;
+      font-size: 0.93rem;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #4b83dc;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .fila {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .visual {
+        padding: 14px 18px;
+        border-right: 0;
+        border-bottom: 1px solid #dce3eb;
+      }
+
+      .imagen-generica {
+        width: min(100%, 360px);
+      }
+
+      .contenido {
+        padding: 16px 18px 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="recuadro">
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+      </div>
+      <div class="contenido">
+        <h2>Bienestar y salud mental en la escuela: asistentes de la educación como actorías clave</h2>
+        <p class="fuente">Mineduc – EducarChile (2025).</p>
+        <p>Manual que orienta y fortalece el rol de las y los asistentes de la educación —técnicos, administrativos y auxiliares— en la promoción de la salud mental escolar, ofreciendo herramientas para reconocer señales de alerta, brindar apoyo inicial y reducir el estigma en la comunidad educativa.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=MbSHvIM-UGA" target="_blank" rel="noopener noreferrer">Ver cápsula en YouTube</a>
+      </div>
+      <div class="contenido">
+        <h3>Cápsula 1 · Salud mental, aprendizaje y desarrollo integral</h3>
+        <p class="fuente">Mineduc – EducarChile, 2:34 min.</p>
+        <p>Se aborda la importancia de la salud mental en los procesos de aprendizaje de las y los estudiantes, así como de las comunidades educativas, en la promoción del bienestar.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=UJ4YCOm2QSI" target="_blank" rel="noopener noreferrer">Ver cápsula en YouTube</a>
+      </div>
+      <div class="contenido">
+        <h3>Cápsula 2 · Asistentes de la educación: roles y aspectos clave para la promoción de la salud mental en sus comunidades educativas</h3>
+        <p class="fuente">Mineduc – EducarChile, 4:24 min.</p>
+        <p>Se describen las principales tareas de las y los asistentes de la educación no profesionales y de qué modo sus acciones cotidianas pueden aportar al bienestar de su comunidad.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=gQLiuphLQ4g" target="_blank" rel="noopener noreferrer">Ver cápsula en YouTube</a>
+      </div>
+      <div class="contenido">
+        <h3>Cápsula 3 · Reconociendo estados y problemas de salud mental</h3>
+        <p class="fuente">Mineduc – EducarChile, 5:50 min.</p>
+        <p>¿Cómo conviven en las personas el malestar y bienestar? Describe el Modelo Dual de salud mental y aborda las categorías que se desprenden de él en base a ejemplos en niños, niñas y adolescentes.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a class="video-link" href="https://www.youtube.com/results?search_query=EducarChile+Reducci%C3%B3n+de+estigmas+frente+a+condiciones+de+salud+mental" target="_blank" rel="noopener noreferrer">Buscar cápsula en YouTube</a>
+      </div>
+      <div class="contenido">
+        <h3>Cápsula 4 · Reducción de estigmas frente a condiciones de salud mental</h3>
+        <p class="fuente">Mineduc – EducarChile, 5:03 min.</p>
+        <p>Se mencionan los efectos de los estigmas en salud mental y estrategias para prevenirlos y reducirlos.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+      </div>
+      <div class="contenido">
+        <h3>Indicadores de salud mental</h3>
+        <p>Presenta 14 dimensiones de la salud mental, cada una con un ejemplo observable en la vida escolar. Sirve como referencia para advertir cambios en el bienestar de un estudiante; no es una pauta de diagnóstico.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+      </div>
+      <div class="contenido">
+        <h3>Categorías del malestar sintomatológico</h3>
+        <p>Distingue tres formas en que puede expresarse el malestar: hacia el interior, hacia el exterior y en dificultades sociales, de pensamiento o de atención. Ayuda a no pasar por alto las señales menos visibles; no es una pauta de diagnóstico.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+      </div>
+      <div class="contenido">
+        <h3>Señales de alerta de suicidio</h3>
+        <p>Distingue señales directas e indirectas de riesgo suicida. Ayuda a docentes y asistentes a reconocerlas y a avisar de inmediato al equipo responsable.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+      </div>
+      <div class="contenido">
+        <h3>Pautas para el manejo de la conducta suicida</h3>
+        <p>Entrega ocho pautas para actuar ante una posible conducta suicida: tomar en serio las señales, activar el protocolo, no dejar solo al estudiante, comunicar a la familia y derivar. Incluye el cuidado del equipo educativo.</p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
