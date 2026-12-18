@@ -74,7 +74,24 @@
       content: "";
     }
 
-    .video-link {
+    .archivo-imagen {
+      display: block;
+      width: min(100%, 340px);
+      max-height: 260px;
+      object-fit: contain;
+    }
+
+    .pdf-preview {
+      display: block;
+      width: min(100%, 340px);
+      height: 220px;
+      border: 1px solid #d5dfeb;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .video-link,
+    .archivo-link {
       color: #27728a;
       font-size: 0.88rem;
       text-align: center;
@@ -127,6 +144,14 @@
 
       .imagen-generica {
         width: min(100%, 360px);
+      }
+
+      .archivo-imagen {
+        max-height: 200px;
+      }
+
+      .pdf-preview {
+        height: 200px;
       }
 
       .contenido {
@@ -198,7 +223,9 @@
 
     <article class="fila">
       <div class="visual">
-        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a href="recursos/1_Indicadores%20de%20salud%20mental.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir infografía de indicadores de salud mental">
+          <img class="archivo-imagen" src="recursos/1_Indicadores%20de%20salud%20mental.png" alt="Infografía con 14 indicadores observables de salud mental en comunidades educativas">
+        </a>
       </div>
       <div class="contenido">
         <h3>Indicadores de salud mental</h3>
@@ -208,7 +235,9 @@
 
     <article class="fila">
       <div class="visual">
-        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a href="recursos/2_Categor%C3%ADas%20malestar%20sintomatol%C3%B3gico.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir infografía de categorías del malestar">
+          <img class="archivo-imagen" src="recursos/2_Categor%C3%ADas%20malestar%20sintomatol%C3%B3gico.png" alt="Infografía sobre categorías del malestar sintomatológico">
+        </a>
       </div>
       <div class="contenido">
         <h3>Categorías del malestar sintomatológico</h3>
@@ -228,11 +257,46 @@
 
     <article class="fila">
       <div class="visual">
-        <div class="imagen-generica" role="img" aria-label="Imagen genérica de referencia">Imagen referencial</div>
+        <a href="recursos/4_Pautas%20manejo%20conducta%20suicida.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir infografía de pautas para el manejo de la conducta suicida">
+          <img class="archivo-imagen" src="recursos/4_Pautas%20manejo%20conducta%20suicida.png" alt="Infografía con pautas para el manejo de la conducta suicida">
+        </a>
       </div>
       <div class="contenido">
         <h3>Pautas para el manejo de la conducta suicida</h3>
         <p>Entrega ocho pautas para actuar ante una posible conducta suicida: tomar en serio las señales, activar el protocolo, no dejar solo al estudiante, comunicar a la familia y derivar. Incluye el cuidado del equipo educativo.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <iframe class="pdf-preview" src="recursos/5_PRINCICIOS%20PAP.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0" title="Vista previa: principios claves de los primeros auxilios psicológicos" loading="lazy"></iframe>
+        <a class="archivo-link" href="recursos/5_PRINCICIOS%20PAP.pdf" target="_blank" rel="noopener noreferrer">Abrir documento PDF</a>
+      </div>
+      <div class="contenido">
+        <h3>Principios claves de los primeros auxilios psicológicos</h3>
+        <p>Orientaciones para brindar apoyo inicial, incluyendo seguridad y estabilidad, escucha activa, validación emocional y regulación emocional inicial.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <iframe class="pdf-preview" src="recursos/6_Manejo%20consumo%20de%20drogas.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0" title="Vista previa: pautas para el manejo del consumo de drogas" loading="lazy"></iframe>
+        <a class="archivo-link" href="recursos/6_Manejo%20consumo%20de%20drogas.pdf" target="_blank" rel="noopener noreferrer">Abrir documento PDF</a>
+      </div>
+      <div class="contenido">
+        <h3>Pautas para el manejo del consumo de drogas</h3>
+        <p>Recomendaciones para abordar señales de consumo con escucha y sin juicios, observar cambios, coordinarse con el equipo escolar e involucrar a la familia.</p>
+      </div>
+    </article>
+
+    <article class="fila">
+      <div class="visual">
+        <iframe class="pdf-preview" src="recursos/7_Cu%C3%A1ndo%20derivar%20a%20la%20red%20de%20salud.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0" title="Vista previa: cuándo derivar a la red de salud" loading="lazy"></iframe>
+        <a class="archivo-link" href="recursos/7_Cu%C3%A1ndo%20derivar%20a%20la%20red%20de%20salud.pdf" target="_blank" rel="noopener noreferrer">Abrir documento PDF</a>
+      </div>
+      <div class="contenido">
+        <h3>Cuándo derivar a la red de salud</h3>
+        <p>Resume señales para solicitar atención especializada, como crisis emocionales intensas, pensamientos suicidas, síntomas persistentes o un deterioro significativo en la vida escolar y personal.</p>
       </div>
     </article>
   </div>
